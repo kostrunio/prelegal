@@ -1,0 +1,5 @@
+# Playwright output (the root .gitignore only covers these at the repository root)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
