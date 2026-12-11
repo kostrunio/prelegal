@@ -1,5 +1,6 @@
 import {
   Document,
+  Font,
   Link,
   Page,
   StyleSheet,
@@ -11,23 +12,43 @@ import type { FieldValue, Inline, NdaDocument } from "@/lib/nda/types";
 /** Printed in place of a value the user left blank, so it can be completed by hand. */
 const BLANK_LINE = "____________________";
 
+/**
+ * Noto Serif, served from public/fonts. The PDF's built-in fonts (Times and the like) only
+ * cover Western European letters, so names such as "Michał" or "Łódź" came out garbled.
+ * Noto Serif covers Latin (including Central European), Greek and Cyrillic.
+ */
+const FONT_FAMILY = "Noto Serif";
+Font.register({
+  family: FONT_FAMILY,
+  fonts: [
+    { src: "/fonts/NotoSerif-Regular.ttf" },
+    { src: "/fonts/NotoSerif-Bold.ttf", fontWeight: "bold" },
+  ],
+});
+
+/**
+ * How much room (in points) a heading needs below it on the same page; with less,
+ * it moves to the next page with its text instead of being left alone at the bottom.
+ */
+const KEEP_WITH_NEXT = 40;
+
 const styles = StyleSheet.create({
   page: {
     paddingVertical: 56,
     paddingHorizontal: 64,
-    fontFamily: "Times-Roman",
+    fontFamily: FONT_FAMILY,
     fontSize: 11,
     color: "#1c1917",
   },
   title: {
-    fontFamily: "Times-Bold",
+    fontWeight: "bold",
     fontSize: 17,
     textAlign: "center",
     marginBottom: 14,
   },
-  heading: { fontFamily: "Times-Bold", fontSize: 12, marginTop: 10 },
+  heading: { fontWeight: "bold", fontSize: 12, marginTop: 10 },
   paragraph: { marginTop: 3 },
-  term: { fontFamily: "Times-Bold", color: "#3730a3" },
+  term: { fontWeight: "bold", color: "#3730a3" },
   link: { color: "#1c1917" },
   table: {
     marginTop: 10,
@@ -47,8 +68,8 @@ const styles = StyleSheet.create({
   },
   labelCell: { flex: 0.7 },
   signatureRow: { minHeight: 44 },
-  bold: { fontFamily: "Times-Bold" },
-  centered: { fontFamily: "Times-Bold", textAlign: "center" },
+  bold: { fontWeight: "bold" },
+  centered: { fontWeight: "bold", textAlign: "center" },
   footer: { marginTop: 10, fontSize: 8.5, color: "#57534e" },
   clause: { marginTop: 7, textAlign: "justify" },
   pageNumber: {
@@ -75,8 +96,10 @@ export function NdaPdf({ doc }: { doc: NdaDocument }) {
         <InlineText runs={doc.intro} />
 
         {doc.coverSections.map((section) => (
-          <View key={section.heading} wrap={false}>
-            <Text style={styles.heading}>{section.heading}</Text>
+          <View key={section.heading}>
+            <Text style={styles.heading} minPresenceAhead={KEEP_WITH_NEXT}>
+              {section.heading}
+            </Text>
             {section.lines.map((line, i) => (
               <Text key={i} style={styles.paragraph}>
                 {line.label && <Text style={styles.bold}>{line.label}: </Text>}
@@ -86,10 +109,13 @@ export function NdaPdf({ doc }: { doc: NdaDocument }) {
           </View>
         ))}
 
-        <View wrap={false}>
-          <Text style={{ marginTop: 14 }}>{doc.signingStatement}</Text>
+        {/* Long rows, such as a multi-line Notice Address, may break across pages. */}
+        <View>
+          <Text style={{ marginTop: 14 }} minPresenceAhead={KEEP_WITH_NEXT}>
+            {doc.signingStatement}
+          </Text>
           <View style={styles.table}>
-            <View style={styles.row}>
+            <View style={styles.row} wrap={false} minPresenceAhead={KEEP_WITH_NEXT}>
               <View style={[styles.cell, styles.labelCell]} />
               <View style={styles.cell}>
                 <Text style={styles.centered}>PARTY 1</Text>
