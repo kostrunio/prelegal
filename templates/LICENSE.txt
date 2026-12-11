@@ -1,0 +1,39 @@
+License for the contents of this directory
+==========================================
+
+Every legal agreement template in this directory (all *.md files) comes from
+Common Paper (https://commonpaper.com) and is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+  License summary: https://creativecommons.org/licenses/by/4.0/
+  Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution
+-----------
+Copyright (c) Common Paper
+
+Source repositories (https://github.com/CommonPaper), as retrieved on 2026-12-11:
+
+  File                           Source repository                                      Commit
+  AI-Addendum.md                 https://github.com/CommonPaper/AI-Addendum             6d9b044
+  BAA.md                         https://github.com/CommonPaper/BAA                     5f1fd99
+  CSA.md                         https://github.com/CommonPaper/CSA                     3efceb0
+  DPA.md                         https://github.com/CommonPaper/DPA                     9f1c40d
+  Design-Partner-Agreement.md    https://github.com/CommonPaper/Design-Partner-Agreement ab676a7  (originally design-partner-agreement.md)
+  Mutual-NDA.md                  https://github.com/CommonPaper/Mutual-NDA              2a3068b
+  Mutual-NDA-coverpage.md        https://github.com/CommonPaper/Mutual-NDA              2a3068b
+  PSA.md                         https://github.com/CommonPaper/PSA                     3fb650a  (originally psa.md)
+  Partnership-Agreement.md       https://github.com/CommonPaper/Partnership-Agreement   6edeb5a
+  Pilot-Agreement.md             https://github.com/CommonPaper/Pilot-Agreement         5e7cdd4
+  SLA.md                         https://github.com/CommonPaper/SLA                     5b0e633  (originally sla.md)
+  Software-License-Agreement.md  https://github.com/CommonPaper/Software-License-Agreement 8ea7de3
+
+Changes
+-------
+The files' content has not been changed. Three files were renamed, as noted above.
+Documents that Prelegal later generates from these templates are adaptations
+and must keep the CC BY 4.0 attribution to Common Paper and say that changes
+were made.
+
+This license applies only to the contents of this directory. The rest of the
+Prelegal project is covered by the LICENSE file in the repository root.

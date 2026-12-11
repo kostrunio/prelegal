@@ -1,0 +1,66 @@
+{
+  "source": "https://github.com/CommonPaper",
+  "license": "CC BY 4.0",
+  "templates": [
+    {
+      "name": "Mutual Non-Disclosure Agreement - Cover Page",
+      "description": "Cover page for the Common Paper Mutual NDA, where the parties fill in the purpose, effective date, MNDA term, confidentiality term, governing law, jurisdiction and signatures. It incorporates the Mutual NDA Standard Terms by reference.",
+      "filename": "Mutual-NDA-coverpage.md"
+    },
+    {
+      "name": "Mutual Non-Disclosure Agreement - Standard Terms",
+      "description": "Standard terms for a mutual NDA that lets both parties share confidential information to evaluate or pursue a business relationship, covering use and protection of information, exceptions, compelled disclosure, term and termination, and return or destruction of information.",
+      "filename": "Mutual-NDA.md"
+    },
+    {
+      "name": "Cloud Service Agreement",
+      "description": "Standard terms for selling or buying SaaS and other cloud products, covering access and use, restrictions, customer data, fees and payment, warranties, limitation of liability, indemnification, confidentiality, and term and termination.",
+      "filename": "CSA.md"
+    },
+    {
+      "name": "Service Level Agreement",
+      "description": "Standard terms that add uptime and support response-time commitments to a cloud service agreement, with service credits when the provider misses its targets and termination rights for repeated failures.",
+      "filename": "SLA.md"
+    },
+    {
+      "name": "Data Processing Agreement",
+      "description": "Standard terms governing how a provider processes personal data on a customer's behalf, covering processor and subprocessor roles, security, data subject requests, breach notification, audits, and cross-border transfers under GDPR, UK GDPR and other data protection laws.",
+      "filename": "DPA.md"
+    },
+    {
+      "name": "AI Addendum",
+      "description": "Addendum to a cloud or software agreement for products that include AI services, covering inputs and outputs, whether customer data may be used to train models, and related responsibilities and restrictions.",
+      "filename": "AI-Addendum.md"
+    },
+    {
+      "name": "Business Associate Agreement",
+      "description": "HIPAA business associate agreement setting out how a provider may use, disclose and safeguard protected health information (PHI) received from a covered entity customer, including breach reporting, subcontractors and return of PHI.",
+      "filename": "BAA.md"
+    },
+    {
+      "name": "Professional Services Agreement",
+      "description": "Standard terms for engaging a provider to perform professional services under statements of work (SOWs), covering deliverables, acceptance, fees, intellectual property, subcontractors, warranties, liability and termination.",
+      "filename": "PSA.md"
+    },
+    {
+      "name": "Software License Agreement",
+      "description": "Standard terms for licensing on-premise or downloadable software, covering the license grant, restrictions, fees, support, warranties, limitation of liability, indemnification, confidentiality, and term and termination.",
+      "filename": "Software-License-Agreement.md"
+    },
+    {
+      "name": "Design Partner Agreement",
+      "description": "Agreement for an early-stage company giving a design partner early access to its product in exchange for feedback, covering product access, fees and costs, intellectual property, confidentiality, and term and termination.",
+      "filename": "Design-Partner-Agreement.md"
+    },
+    {
+      "name": "Pilot Agreement",
+      "description": "Standard terms for a limited-time pilot or trial of a product before a full purchase, covering access and use during the pilot period, usage restrictions, disclaimers, limited liability, confidentiality, and term and termination.",
+      "filename": "Pilot-Agreement.md"
+    },
+    {
+      "name": "Partnership Agreement",
+      "description": "Standard terms for business partnerships in which each party performs obligations set out in the cover page, covering cooperation and feedback, fees and payment, trademark licenses, privacy, an escalation procedure, warranties, liability, indemnification, confidentiality, and term and termination.",
+      "filename": "Partnership-Agreement.md"
+    }
+  ]
+}
