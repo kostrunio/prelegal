@@ -1,4 +1,4 @@
-"""Points the app at a temporary database and a stub frontend before it is imported."""
+"""Points the app at a temporary database, a stub frontend and the real templates before it is imported."""
 
 import os
 import tempfile
@@ -8,11 +8,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 _tmp = Path(tempfile.mkdtemp())
-(_tmp / "out" / "nda").mkdir(parents=True)
+(_tmp / "out" / "create").mkdir(parents=True)
 (_tmp / "out" / "index.html").write_text("<h1>Sign in</h1>")
-(_tmp / "out" / "nda" / "index.html").write_text("<h1>Mutual NDA creator</h1>")
+(_tmp / "out" / "create" / "index.html").write_text("<h1>Document creator</h1>")
 os.environ["DB_PATH"] = str(_tmp / "data" / "prelegal.db")
 os.environ["STATIC_DIR"] = str(_tmp / "out")
+os.environ["TEMPLATES_DIR"] = str(Path(__file__).resolve().parents[2] / "templates")
 
 
 @pytest.fixture

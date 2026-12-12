@@ -15,7 +15,8 @@ COPY backend/pyproject.toml backend/uv.lock backend/.python-version ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY backend .
 RUN uv sync --locked --no-dev
+COPY templates /app/templates
 COPY --from=frontend /app/frontend/out /app/frontend/out
-ENV STATIC_DIR=/app/frontend/out DB_PATH=/app/backend/data/prelegal.db
+ENV STATIC_DIR=/app/frontend/out DB_PATH=/app/backend/data/prelegal.db TEMPLATES_DIR=/app/templates
 EXPOSE 8000
 CMD ["uv", "run", "--no-sync", "uvicorn", "prelegal_backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

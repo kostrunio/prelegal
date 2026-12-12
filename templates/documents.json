@@ -1,0 +1,662 @@
+[
+  {
+    "id": "mutual-nda",
+    "name": "Mutual Non-Disclosure Agreement",
+    "description": "Lets both parties share confidential information to evaluate or pursue a business relationship.",
+    "terms": "Mutual-NDA.md",
+    "parties": [
+      {
+        "role": "Party 1",
+        "description": "one of the two parties sharing confidential information"
+      },
+      {
+        "role": "Party 2",
+        "description": "the other party sharing confidential information"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Purpose",
+        "description": "How Confidential Information may be used. Common Paper suggests \"Evaluating whether to enter into a business relationship with the other party.\""
+      },
+      {
+        "name": "Effective Date",
+        "description": "When the MNDA starts.",
+        "date": true
+      },
+      {
+        "name": "MNDA Term",
+        "description": "How long the MNDA lasts, e.g. \"Expires 1 year from Effective Date.\" or \"Continues until terminated.\""
+      },
+      {
+        "name": "Term of Confidentiality",
+        "description": "How long Confidential Information is protected, e.g. \"1 year from Effective Date, but trade secrets for as long as they remain trade secrets.\" or \"In perpetuity.\""
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the MNDA, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Jurisdiction",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      },
+      {
+        "name": "MNDA Modifications",
+        "description": "Changes to the Standard Terms, or \"None.\""
+      }
+    ]
+  },
+  {
+    "id": "csa",
+    "name": "Cloud Service Agreement",
+    "description": "For selling or buying SaaS and other cloud products.",
+    "terms": "CSA.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that subscribes to the cloud product"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that sells the cloud product"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the agreement starts.",
+        "date": true
+      },
+      {
+        "name": "Order Date",
+        "description": "When the first Order Form starts.",
+        "date": true
+      },
+      {
+        "name": "Subscription Period",
+        "description": "How long each subscription lasts, e.g. \"12 months\"."
+      },
+      {
+        "name": "Non-Renewal Notice Date",
+        "description": "By when a party must give notice not to renew, e.g. \"30 days before the end of the Subscription Period\"."
+      },
+      {
+        "name": "Technical Support",
+        "description": "The support Provider gives, e.g. \"email support on business days\"."
+      },
+      {
+        "name": "General Cap Amount",
+        "description": "The liability cap, e.g. \"the fees paid or payable in the 12 months before the claim\"."
+      },
+      {
+        "name": "Provider Covered Claim",
+        "description": "Claims Provider defends Customer against, e.g. \"claims that the Cloud Service infringes third-party IP\"."
+      },
+      {
+        "name": "Customer Covered Claim",
+        "description": "Claims Customer defends Provider against, e.g. \"claims arising from Customer Content\"."
+      },
+      {
+        "name": "DPA",
+        "description": "The data processing agreement that applies, or \"None.\""
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  },
+  {
+    "id": "sla",
+    "name": "Service Level Agreement",
+    "description": "Adds uptime and support response-time commitments, with service credits, to a cloud service agreement.",
+    "terms": "SLA.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that subscribes to the cloud product"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that provides the cloud product and makes the commitments"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Subscription Period",
+        "description": "The subscription the SLA applies to, e.g. \"12 months\"."
+      },
+      {
+        "name": "Target Uptime",
+        "description": "The promised availability, e.g. \"99.9% per calendar month\"."
+      },
+      {
+        "name": "Scheduled Downtime",
+        "description": "Planned maintenance excluded from uptime, e.g. \"up to 4 hours a month, announced 48 hours ahead\"."
+      },
+      {
+        "name": "Uptime Credit",
+        "description": "The credit when uptime is missed, e.g. \"10% of the monthly fees\"."
+      },
+      {
+        "name": "Target Response Time",
+        "description": "How fast support responds, e.g. \"4 business hours\"."
+      },
+      {
+        "name": "Support Channel",
+        "description": "How Customer contacts support, e.g. \"support@provider.com\"."
+      },
+      {
+        "name": "Response Time Credit",
+        "description": "The credit when response time is missed, e.g. \"5% of the monthly fees\"."
+      }
+    ]
+  },
+  {
+    "id": "dpa",
+    "name": "Data Processing Agreement",
+    "description": "Governs how a provider processes personal data for a customer under GDPR, UK GDPR and other data protection laws.",
+    "terms": "DPA.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business whose personal data is processed (the controller)"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that processes the personal data for the Customer (the processor)"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Agreement",
+        "description": "The main agreement this DPA belongs to, e.g. \"Cloud Service Agreement dated January 15, 2027\"."
+      },
+      {
+        "name": "Nature and Purpose of Processing",
+        "description": "What Provider does with the personal data and why, e.g. \"hosting and processing data to provide the Cloud Service\"."
+      },
+      {
+        "name": "Categories of Personal Data",
+        "description": "The kinds of personal data, e.g. \"names, email addresses\"."
+      },
+      {
+        "name": "Categories of Data Subjects",
+        "description": "Whose data it is, e.g. \"Customer's employees and end users\"."
+      },
+      {
+        "name": "Special Category Data",
+        "description": "Any special category data processed (e.g. health data), or \"None.\""
+      },
+      {
+        "name": "Special Category Data Restrictions or Safeguards",
+        "description": "Extra safeguards for special category data, or \"None.\""
+      },
+      {
+        "name": "Duration of Processing",
+        "description": "How long processing lasts, e.g. \"for the term of the Agreement\"."
+      },
+      {
+        "name": "Frequency of Transfer",
+        "description": "How often data is transferred, e.g. \"continuous\"."
+      },
+      {
+        "name": "Approved Subprocessors",
+        "description": "Subprocessors Customer approves, e.g. \"Amazon Web Services (hosting)\"."
+      },
+      {
+        "name": "Governing Member State",
+        "description": "The EU member state whose law governs, e.g. \"Ireland\"."
+      },
+      {
+        "name": "Security Policy",
+        "description": "Provider's security measures, e.g. a link to its security policy."
+      },
+      {
+        "name": "Provider Security Contact",
+        "description": "Who to contact about security, e.g. \"security@provider.com\"."
+      }
+    ]
+  },
+  {
+    "id": "ai-addendum",
+    "name": "AI Addendum",
+    "description": "Addendum for products with AI services: inputs and outputs, and whether customer data may be used to train models.",
+    "terms": "AI-Addendum.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that uses the product's AI features"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that provides the product and its AI services"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Training Data",
+        "description": "Customer data Provider may use to train models, or \"None.\" if training is not allowed."
+      },
+      {
+        "name": "Training Purposes",
+        "description": "What the training may be for, e.g. \"improving the Product's models\", or \"None.\""
+      },
+      {
+        "name": "Training Restrictions",
+        "description": "Limits on training, e.g. \"Training Data is de-identified first\", or \"None.\""
+      },
+      {
+        "name": "Improvement Restrictions",
+        "description": "Limits on using Input and Output to improve the AI System, or \"None.\""
+      }
+    ]
+  },
+  {
+    "id": "baa",
+    "name": "Business Associate Agreement",
+    "description": "HIPAA agreement on how a provider may use, disclose and safeguard protected health information from a covered entity.",
+    "terms": "BAA.md",
+    "parties": [
+      {
+        "role": "Company",
+        "description": "the HIPAA covered entity whose protected health information is shared, e.g. a hospital or health plan"
+      },
+      {
+        "role": "Provider",
+        "description": "the vendor (business associate) that handles protected health information for the Company"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Agreement",
+        "description": "The main agreement this BAA belongs to, e.g. \"Cloud Service Agreement dated January 15, 2027\"."
+      },
+      {
+        "name": "BAA Effective Date",
+        "description": "When the BAA starts.",
+        "date": true
+      },
+      {
+        "name": "Breach Notification Period",
+        "description": "How soon Provider reports a breach, e.g. \"within 10 days of discovery\"."
+      },
+      {
+        "name": "Limitations",
+        "description": "Limits on Provider's use or disclosure of PHI, or \"None.\""
+      }
+    ]
+  },
+  {
+    "id": "psa",
+    "name": "Professional Services Agreement",
+    "description": "For engaging a provider to perform professional services under statements of work (SOWs).",
+    "terms": "PSA.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that buys the professional services"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that performs the professional services"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the agreement starts.",
+        "date": true
+      },
+      {
+        "name": "SOW Term",
+        "description": "How long the statement of work lasts, e.g. \"6 months\"."
+      },
+      {
+        "name": "Deliverables",
+        "description": "What Provider delivers, e.g. \"a redesigned website\"."
+      },
+      {
+        "name": "Fees",
+        "description": "What Customer pays, e.g. \"$20,000, billed monthly\"."
+      },
+      {
+        "name": "Payment Period",
+        "description": "How long Customer has to pay an invoice, e.g. \"30 days\"."
+      },
+      {
+        "name": "Customer Obligations",
+        "description": "What Customer must provide, e.g. \"timely access to staff and systems\"."
+      },
+      {
+        "name": "Rejection Period",
+        "description": "How long Customer has to reject a Deliverable, e.g. \"10 business days\"."
+      },
+      {
+        "name": "Resubmission Period",
+        "description": "How long Provider has to fix a rejected Deliverable, e.g. \"10 business days\"."
+      },
+      {
+        "name": "Time of Assignment",
+        "description": "When rights in Deliverables pass to Customer, e.g. \"on payment of the Fees\"."
+      },
+      {
+        "name": "Insurance Minimums",
+        "description": "Insurance Provider must carry, e.g. \"$1,000,000 general liability\"."
+      },
+      {
+        "name": "Customer Policies",
+        "description": "Customer policies Provider must follow, or \"None.\""
+      },
+      {
+        "name": "Security Policy",
+        "description": "Security requirements Provider must follow, or \"None.\""
+      },
+      {
+        "name": "Additional Warranties",
+        "description": "Extra warranties, or \"None.\""
+      },
+      {
+        "name": "General Cap Amount",
+        "description": "The liability cap, e.g. \"the fees paid in the 12 months before the claim\"."
+      },
+      {
+        "name": "Increased Cap Amount",
+        "description": "A higher cap for Increased Claims, e.g. \"2x the General Cap Amount\"."
+      },
+      {
+        "name": "Increased Claims",
+        "description": "Claims subject to the higher cap, e.g. \"breach of confidentiality\", or \"None.\""
+      },
+      {
+        "name": "Unlimited Claims",
+        "description": "Claims with no cap, e.g. \"fraud\", or \"None.\""
+      },
+      {
+        "name": "Provider Covered Claim",
+        "description": "Claims Provider defends Customer against, e.g. \"claims that Deliverables infringe third-party IP\"."
+      },
+      {
+        "name": "Customer Covered Claim",
+        "description": "Claims Customer defends Provider against, e.g. \"claims arising from materials Customer provides\"."
+      },
+      {
+        "name": "DPA",
+        "description": "The data processing agreement that applies, or \"None.\""
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  },
+  {
+    "id": "software-license",
+    "name": "Software License Agreement",
+    "description": "For licensing on-premise or downloadable software.",
+    "terms": "Software-License-Agreement.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that licenses and installs the software"
+      },
+      {
+        "role": "Provider",
+        "description": "the business that licenses out the software"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the agreement starts.",
+        "date": true
+      },
+      {
+        "name": "Order Date",
+        "description": "When the first Order Form starts.",
+        "date": true
+      },
+      {
+        "name": "Subscription Period",
+        "description": "How long each license term lasts, e.g. \"12 months\"."
+      },
+      {
+        "name": "Non-Renewal Notice Date",
+        "description": "By when a party must give notice not to renew, e.g. \"30 days before the end of the Subscription Period\"."
+      },
+      {
+        "name": "Permitted Uses",
+        "description": "What Customer may use the software for, e.g. \"internal business purposes\"."
+      },
+      {
+        "name": "License Limits",
+        "description": "Limits on use, e.g. \"up to 50 users\"."
+      },
+      {
+        "name": "Payment Process",
+        "description": "How Customer pays, e.g. \"annual invoice, due in 30 days\"."
+      },
+      {
+        "name": "Warranty Period",
+        "description": "How long the software warranty lasts, e.g. \"90 days from delivery\"."
+      },
+      {
+        "name": "Deletion Procedure",
+        "description": "How Customer removes the software at the end, e.g. \"delete all copies and confirm in writing within 30 days\"."
+      },
+      {
+        "name": "Additional Warranties",
+        "description": "Extra warranties, or \"None.\""
+      },
+      {
+        "name": "General Cap Amount",
+        "description": "The liability cap, e.g. \"the fees paid in the 12 months before the claim\"."
+      },
+      {
+        "name": "Increased Cap Amount",
+        "description": "A higher cap for Increased Claims, e.g. \"2x the General Cap Amount\"."
+      },
+      {
+        "name": "Increased Claims",
+        "description": "Claims subject to the higher cap, or \"None.\""
+      },
+      {
+        "name": "Unlimited Claims",
+        "description": "Claims with no cap, or \"None.\""
+      },
+      {
+        "name": "Provider Covered Claim",
+        "description": "Claims Provider defends Customer against, e.g. \"claims that the software infringes third-party IP\"."
+      },
+      {
+        "name": "Customer Covered Claim",
+        "description": "Claims Customer defends Provider against, e.g. \"claims from Customer's misuse of the software\"."
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  },
+  {
+    "id": "design-partner",
+    "name": "Design Partner Agreement",
+    "description": "Gives a design partner early access to a product in exchange for feedback.",
+    "terms": "Design-Partner-Agreement.md",
+    "parties": [
+      {
+        "role": "Partner",
+        "description": "the early user who gets access to the product and gives feedback"
+      },
+      {
+        "role": "Provider",
+        "description": "the business whose product the Partner tries out"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the agreement starts.",
+        "date": true
+      },
+      {
+        "name": "Program",
+        "description": "The design partner program, e.g. \"early access to the beta of Provider's analytics product\"."
+      },
+      {
+        "name": "Term",
+        "description": "How long the agreement lasts, e.g. \"6 months\"."
+      },
+      {
+        "name": "Fees",
+        "description": "What Partner pays, e.g. \"None.\""
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  },
+  {
+    "id": "pilot",
+    "name": "Pilot Agreement",
+    "description": "For a limited-time pilot or trial of a product before a full purchase.",
+    "terms": "Pilot-Agreement.md",
+    "parties": [
+      {
+        "role": "Customer",
+        "description": "the business that trials the product"
+      },
+      {
+        "role": "Provider",
+        "description": "the business whose product is trialed"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the pilot agreement starts.",
+        "date": true
+      },
+      {
+        "name": "Pilot Period",
+        "description": "How long the pilot lasts, e.g. \"90 days\"."
+      },
+      {
+        "name": "General Cap Amount",
+        "description": "The liability cap, e.g. \"$10,000\"."
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  },
+  {
+    "id": "partnership",
+    "name": "Partnership Agreement",
+    "description": "For business partnerships in which each party performs agreed obligations.",
+    "terms": "Partnership-Agreement.md",
+    "parties": [
+      {
+        "role": "Company",
+        "description": "the business whose products or services the partnership is about"
+      },
+      {
+        "role": "Partner",
+        "description": "the partner business, e.g. a reseller or referral partner"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Effective Date",
+        "description": "When the agreement starts.",
+        "date": true
+      },
+      {
+        "name": "End Date",
+        "description": "When the partnership ends, e.g. \"December 31, 2027\"."
+      },
+      {
+        "name": "Obligations",
+        "description": "What each party does, e.g. \"Partner resells the Product; Company provides training\"."
+      },
+      {
+        "name": "Territory",
+        "description": "Where the partnership applies, e.g. \"United States\"."
+      },
+      {
+        "name": "Payment Schedule",
+        "description": "When payments are due, e.g. \"quarterly\"."
+      },
+      {
+        "name": "Payment Process",
+        "description": "How payments are made, e.g. \"invoice, due in 30 days\"."
+      },
+      {
+        "name": "Brand Guidelines",
+        "description": "Rules for using each other's trademarks, or \"None.\""
+      },
+      {
+        "name": "Additional Warranties",
+        "description": "Extra warranties, or \"None.\""
+      },
+      {
+        "name": "General Cap Amount",
+        "description": "The liability cap, e.g. \"the fees paid in the 12 months before the claim\"."
+      },
+      {
+        "name": "Increased Cap Amount",
+        "description": "A higher cap for Increased Claims, e.g. \"2x the General Cap Amount\"."
+      },
+      {
+        "name": "Increased Claims",
+        "description": "Claims subject to the higher cap, or \"None.\""
+      },
+      {
+        "name": "Unlimited Claims",
+        "description": "Claims with no cap, or \"None.\""
+      },
+      {
+        "name": "Company Covered Claim",
+        "description": "Claims Company defends Partner against, or \"None.\""
+      },
+      {
+        "name": "Partner Covered Claim",
+        "description": "Claims Partner defends Company against, or \"None.\""
+      },
+      {
+        "name": "DPA",
+        "description": "The data processing agreement that applies, or \"None.\""
+      },
+      {
+        "name": "Governing Law",
+        "description": "The law that governs the agreement, e.g. \"Delaware\"."
+      },
+      {
+        "name": "Chosen Courts",
+        "description": "Courts with jurisdiction, e.g. \"courts located in New Castle, DE\"."
+      }
+    ]
+  }
+]

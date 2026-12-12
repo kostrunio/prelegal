@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { GREETING, sendChat, type ChatMessage } from "@/lib/chat";
-import type { NdaFormValues } from "@/lib/nda/types";
+import { GREETING, sendChat, type ChatMessage, type ChatTurn } from "@/lib/chat";
+import type { FieldValues } from "@/lib/documents/types";
 
 interface Props {
-  values: NdaFormValues;
+  documentId: string | null;
+  values: FieldValues;
   today: string;
-  onFieldsChange: (values: NdaFormValues) => void;
+  onTurn: (turn: ChatTurn) => void;
 }
 
-/** A free-form chat with the AI, which asks about the NDA and fills in its fields. */
-export function NdaChat({ values, today, onFieldsChange }: Props) {
+/** A free-form chat with the AI, which picks the document and fills in its fields. */
+export function DocumentChat({ documentId, values, today, onTurn }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState(false);
@@ -33,9 +34,9 @@ export function NdaChat({ values, today, onFieldsChange }: Props) {
     setWaiting(true);
     setError(null);
     try {
-      const turn = await sendChat(history, values, today);
+      const turn = await sendChat(history, documentId, values, today);
       setMessages([...history, { role: "assistant", content: turn.reply }]);
-      onFieldsChange(turn.fields);
+      onTurn(turn);
     } catch (e) {
       console.error(e);
       setMessages(messages);

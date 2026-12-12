@@ -21,6 +21,6 @@ def test_serves_login_page(client):
 
 
 def test_serves_nested_page(client):
-    response = client.get("/nda/")
+    response = client.get("/create/")
     assert response.status_code == 200
-    assert "Mutual NDA creator" in response.text
+    assert "Document creator" in response.text

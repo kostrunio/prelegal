@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import type { FieldValue, Inline, NdaDocument } from "@/lib/nda/types";
+import type { Clause, FieldValue, FilledDocument, Inline } from "@/lib/documents/types";
 
 /** Printed in place of a value the user left blank, so it can be completed by hand. */
 const BLANK_LINE = "____________________";
@@ -71,7 +71,9 @@ const styles = StyleSheet.create({
   bold: { fontWeight: "bold" },
   centered: { fontWeight: "bold", textAlign: "center" },
   footer: { marginTop: 10, fontSize: 8.5, color: "#57534e" },
-  clause: { marginTop: 7, textAlign: "justify" },
+  subtitle: { fontSize: 9, textAlign: "center", color: "#78716c", marginBottom: 12 },
+  clause: { marginTop: 6, textAlign: "justify" },
+  subClauses: { paddingLeft: 16 },
   pageNumber: {
     position: "absolute",
     bottom: 28,
@@ -83,46 +85,38 @@ const styles = StyleSheet.create({
   },
 });
 
-/** The filled-in Mutual NDA as a PDF: the cover page, then the Standard Terms on a new page. */
-export function NdaPdf({ doc }: { doc: NdaDocument }) {
+/** The filled-in agreement as a PDF: the cover page, then the standard terms on a new page. */
+export function DocumentPdf({ doc }: { doc: FilledDocument }) {
   return (
-    <Document
-      title={doc.title}
-      author="Prelegal"
-      subject="Common Paper Mutual NDA"
-    >
+    <Document title={doc.title} author="Prelegal" subject={`Common Paper ${doc.title}`}>
       <Page size="LETTER" style={styles.page}>
         <Text style={styles.title}>{doc.title}</Text>
-        <InlineText runs={doc.intro} />
+        <Text style={styles.subtitle}>COVER PAGE</Text>
+        <Text>{doc.intro}</Text>
 
-        {doc.coverSections.map((section) => (
-          <View key={section.heading}>
-            <Text style={styles.heading} minPresenceAhead={KEEP_WITH_NEXT}>
-              {section.heading}
-            </Text>
-            {section.lines.map((line, i) => (
-              <Text key={i} style={styles.paragraph}>
-                {line.label && <Text style={styles.bold}>{line.label}: </Text>}
-                {valueText(line.value)}
-              </Text>
-            ))}
-          </View>
+        <Text style={styles.heading} minPresenceAhead={KEEP_WITH_NEXT}>
+          Key Terms
+        </Text>
+        {doc.keyTerms.map((term) => (
+          <Text key={term.name} style={styles.paragraph}>
+            <Text style={styles.bold}>{term.name}: </Text>
+            {valueText(term.value)}
+          </Text>
         ))}
 
         {/* Long rows, such as a multi-line Notice Address, may break across pages. */}
         <View>
           <Text style={{ marginTop: 14 }} minPresenceAhead={KEEP_WITH_NEXT}>
-            {doc.signingStatement}
+            By signing this Cover Page, each party agrees to enter into this {doc.title}.
           </Text>
           <View style={styles.table}>
             <View style={styles.row} wrap={false} minPresenceAhead={KEEP_WITH_NEXT}>
               <View style={[styles.cell, styles.labelCell]} />
-              <View style={styles.cell}>
-                <Text style={styles.centered}>PARTY 1</Text>
-              </View>
-              <View style={styles.cell}>
-                <Text style={styles.centered}>PARTY 2</Text>
-              </View>
+              {doc.parties.map((party) => (
+                <View key={party} style={styles.cell}>
+                  <Text style={styles.centered}>{party.toUpperCase()}</Text>
+                </View>
+              ))}
             </View>
             {doc.signatureRows.map((row) => (
               <View
@@ -145,23 +139,37 @@ export function NdaPdf({ doc }: { doc: NdaDocument }) {
             ))}
           </View>
         </View>
-        <InlineText runs={doc.coverFooter} style={styles.footer} />
+        <Text style={styles.footer}>{doc.coverFooter}</Text>
         <PageNumber />
       </Page>
 
       <Page size="LETTER" style={styles.page}>
         <Text style={styles.title}>{doc.termsTitle}</Text>
-        {doc.clauses.map((clause) => (
-          <Text key={clause.number} style={styles.clause}>
-            {clause.number}. <Text style={styles.bold}>{clause.title}</Text>.{" "}
-            <InlineRuns runs={clause.body} />
+        <Clauses clauses={doc.clauses} />
+        {doc.termsFooter && (
+          <Text style={styles.footer}>
+            <InlineRuns runs={doc.termsFooter} />
           </Text>
-        ))}
-        <InlineText runs={doc.termsFooter} style={styles.footer} />
+        )}
         <PageNumber />
       </Page>
     </Document>
   );
+}
+
+function Clauses({ clauses }: { clauses: Clause[] }) {
+  return clauses.map((clause) => (
+    <View key={clause.label}>
+      <Text style={styles.clause}>
+        <Text style={styles.bold}>{clause.label}</Text> <InlineRuns runs={clause.body} />
+      </Text>
+      {clause.children.length > 0 && (
+        <View style={styles.subClauses}>
+          <Clauses clauses={clause.children} />
+        </View>
+      )}
+    </View>
+  ));
 }
 
 function valueText(value: FieldValue): string {
@@ -177,20 +185,6 @@ function PageNumber() {
         `Page ${pageNumber} of ${totalPages}`
       }
     />
-  );
-}
-
-function InlineText({
-  runs,
-  style,
-}: {
-  runs: Inline[];
-  style?: (typeof styles)[keyof typeof styles];
-}) {
-  return (
-    <Text style={style}>
-      <InlineRuns runs={runs} />
-    </Text>
   );
 }
 
