@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { buildNda, countBlanks, defaultFormValues, pdfFileName, todayIso } from "@/lib/nda/build";
 import type { NdaFormValues, NdaTemplate } from "@/lib/nda/types";
-import { NdaForm } from "./NdaForm";
+import { NdaChat } from "./NdaChat";
 import { NdaPreview } from "./NdaPreview";
 
 const noSubscription = () => () => {};
@@ -16,11 +16,11 @@ function useToday(): string {
   return useSyncExternalStore(noSubscription, () => todayIso(), () => "");
 }
 
-/** The form and the live preview of the filled-in Mutual NDA, side by side. */
+/** The AI chat and the live preview of the filled-in Mutual NDA, side by side. */
 export function NdaCreator({ template }: { template: NdaTemplate }) {
   const today = useToday();
   const [values, setValues] = useState<NdaFormValues>(() => defaultFormValues());
-  // Until the user edits the form, the Effective Date follows today's date.
+  // Until the AI first updates the fields, the Effective Date follows today's date.
   const [edited, setEdited] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,16 +59,16 @@ export function NdaCreator({ template }: { template: NdaTemplate }) {
   }
 
   return (
-    <div className="grid flex-1 lg:grid-cols-[minmax(22rem,28rem)_1fr]">
-      <aside className="border-stone-200 bg-white px-6 py-8 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r">
-        <h2 className="text-lg font-semibold text-navy">Key information</h2>
-        <p className="mt-1 mb-6 text-sm text-stone-600">
-          Fill in the details below. The agreement on the right updates as you type.
+    <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(22rem,28rem)_1fr] lg:grid-rows-1">
+      <aside className="flex h-[70dvh] flex-col border-stone-200 bg-white px-6 py-8 lg:h-auto lg:min-h-0 lg:border-r">
+        <h2 className="text-lg font-semibold text-navy">Chat with the assistant</h2>
+        <p className="mt-1 mb-4 text-sm text-stone-600">
+          Answer the questions in your own words. The agreement on the right fills in as you go.
         </p>
-        <NdaForm values={current} onChange={handleChange} />
+        <NdaChat values={current} today={today} onFieldsChange={handleChange} />
       </aside>
 
-      <section className="bg-stone-100 px-4 py-8 sm:px-8">
+      <section className="bg-stone-100 px-4 py-8 sm:px-8 lg:overflow-y-auto">
         <div className="mx-auto mb-6 flex max-w-[8.5in] flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-stone-600" aria-live="polite">
             {blanks === 0
