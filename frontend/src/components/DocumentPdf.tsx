@@ -8,6 +8,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 import type { Clause, FieldValue, FilledDocument, Inline } from "@/lib/documents/types";
+import { DISCLAIMER } from "./Disclaimer";
 
 /** Printed in place of a value the user left blank, so it can be completed by hand. */
 const BLANK_LINE = "____________________";
@@ -71,6 +72,7 @@ const styles = StyleSheet.create({
   bold: { fontWeight: "bold" },
   centered: { fontWeight: "bold", textAlign: "center" },
   footer: { marginTop: 10, fontSize: 8.5, color: "#57534e" },
+  disclaimer: { marginTop: 10, padding: 6, fontSize: 8.5, backgroundColor: "#fdf3d6" },
   subtitle: { fontSize: 9, textAlign: "center", color: "#78716c", marginBottom: 12 },
   clause: { marginTop: 6, textAlign: "justify" },
   subClauses: { paddingLeft: 16 },
@@ -140,6 +142,7 @@ export function DocumentPdf({ doc }: { doc: FilledDocument }) {
           </View>
         </View>
         <Text style={styles.footer}>{doc.coverFooter}</Text>
+        <Text style={styles.disclaimer}>{DISCLAIMER}</Text>
         <PageNumber />
       </Page>
 

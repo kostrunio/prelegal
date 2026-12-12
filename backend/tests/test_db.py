@@ -3,9 +3,9 @@ import sqlite3
 from prelegal_backend.db import init_db
 
 
-def columns(path):
+def columns(path, table="users"):
     with sqlite3.connect(path) as conn:
-        return [row[1] for row in conn.execute("PRAGMA table_info(users)")]
+        return [row[1] for row in conn.execute(f"PRAGMA table_info({table})")]
 
 
 def test_init_db_creates_users_table(tmp_path):

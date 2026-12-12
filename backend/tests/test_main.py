@@ -11,7 +11,7 @@ def test_health(client):
 def test_startup_creates_database(client):
     with sqlite3.connect(os.environ["DB_PATH"]) as conn:
         tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-    assert ("users",) in tables
+    assert {("users",), ("sessions",), ("documents",)} <= set(tables)
 
 
 def test_serves_login_page(client):

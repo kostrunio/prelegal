@@ -64,8 +64,10 @@ Backend available at http://localhost:8000
   - `templates/documents.json`: per document its id, name, description, standard terms file, two parties (`role` and who they are) and key-term fields with descriptions. Each party also gets 4 generated fields: `<Role>` (company name), `<Role> Signatory Name`, `<Role> Signatory Title`, `<Role> Notice Address`. A backend test checks every term a template references has a field.
   - Backend: `documents.py` loads the spec (env var `TEMPLATES_DIR`, default `templates/`); `chat.py` has the model return `{reply, documentId, updates: [{name, value}]}` and merges only known updates server side (a `"none"` never drops the chosen document; switching documents starts empty). When a document is first chosen the model is asked again with its fields so details from the same message are kept; updates from both asks are merged. The prompt lists the fields still blank, which the model needs to track what is missing.
   - Frontend: `lib/documents/` (`parse.ts` nested clauses for all templates, `build.ts` generated cover page), `components/Document{Creator,Chat,Preview,Pdf}.tsx`. The NDA uses the same generated cover page as the others.
-- Open tickets:
-  - **PL-7**: multiple users and final polish (sign up / sign in against the users table is not built yet).
+- **PL-7** (done): users, saved documents and polish.
+  - Backend: `auth.py` (`/api/auth/{signup,signin,signout,me}`, salted `hashlib.scrypt`, random token in the `sessions` table sent as an HttpOnly `session` cookie; `CurrentUser` dependency gives 401), `history.py` (`/api/documents` list/get/create/update, scoped to the user, 404 for others' documents). `/api/chat` requires sign-in. `db.get_db` uses `check_same_thread=False` (FastAPI runs the dependency and endpoint in different threads) and `Depends(get_db, scope="function")` so the commit happens before the response is sent.
+  - Frontend: `/` sign in / create account (`AuthForm`), `/documents/` saved documents (`DocumentList`), `/create/?id=N` reopens one with its chat. `SignedIn` loads `/api/auth/me` and redirects to `/` on 401. A document is saved (POST, then PUT) whenever a reply leaves no blanks; switching document type starts a new one; the first save moves the URL to `?id=N`. `Disclaimer` on the auth page, dashboard, preview and PDF.
+  - E2E tests sign up a unique user per test (`e2e/helpers.ts`), since they share one database.
 
 Testing:
 ```bash

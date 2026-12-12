@@ -5,6 +5,16 @@ import pytest
 from prelegal_backend import chat
 
 
+@pytest.fixture(autouse=True)
+def _signed_in(signed_in):
+    """Every chat request here is made by a signed-in user."""
+
+
+def test_chat_requires_sign_in(client):
+    client.post("/api/auth/signout")
+    assert client.post("/api/chat", json=request_body("Hi")).status_code == 401
+
+
 def request_body(message: str, document_id: str | None = None, fields: dict | None = None) -> dict:
     return {
         "messages": [

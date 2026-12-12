@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { getDocumentProxy } from "unpdf";
 import { todayIso } from "../src/lib/documents/build";
-import type { FieldValues } from "../src/lib/documents/types";
+import { chat, preview, signUp } from "./helpers";
 
 type PdfLine = { text: string; y: number; pageHeight: number };
 
@@ -30,24 +30,9 @@ async function downloadPdf(page: Page) {
   return { pages, text, filename: download.suggestedFilename() };
 }
 
-function preview(page: Page) {
-  return page.getByRole("article", { name: "Document preview" });
-}
-
-/**
- * Sends a chat message while /api/chat is mocked: the "AI" chooses `documentId`, merges
- * `changes` into the fields the page sent and replies with `reply`. Resolves once shown.
- */
-async function chat(page: Page, documentId: string, changes: FieldValues = {}, reply = "Updated.") {
-  await page.route("/api/chat", async (route) => {
-    const { fields } = route.request().postDataJSON();
-    await route.fulfill({ json: { reply, documentId, fields: { ...fields, ...changes } } });
-  });
-  await page.getByLabel("Your message").fill("Here are the details.");
-  await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByRole("list", { name: "Chat messages" })).toContainText(reply);
-  await page.unroute("/api/chat");
-}
+test.beforeEach(async ({ page }) => {
+  await signUp(page);
+});
 
 test("lists the supported documents until one is chosen", async ({ page }) => {
   await page.goto("/create/");
@@ -164,6 +149,7 @@ test("downloads the document as a PDF named after it and the companies", async (
   expect(filename).toBe("Cloud-Service-Agreement-Acme-Inc-Globex.pdf");
   expect(text).toContain("Subscription Period: 12 months");
   expect(text).toContain("Restrictions on Customer");
+  expect(text).toContain("Draft only.");
   await expect(page.getByRole("button", { name: "Download PDF" })).toBeEnabled();
 });
 

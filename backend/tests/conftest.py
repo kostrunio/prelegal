@@ -23,3 +23,15 @@ def client():
 
     with TestClient(app) as client:
         yield client
+
+
+def sign_up(client, email: str = "ada@example.com", password: str = "correct horse"):
+    """Registers a user; the client keeps their session cookie."""
+    return client.post("/api/auth/signup", json={"email": email, "password": password})
+
+
+@pytest.fixture
+def signed_in(client):
+    """A client signed in as a newly registered user."""
+    sign_up(client)
+    return client

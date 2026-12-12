@@ -8,7 +8,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from prelegal_backend import chat
+from prelegal_backend import auth, chat, history
+from prelegal_backend.auth import CurrentUser
 from prelegal_backend.db import init_db
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -20,10 +21,13 @@ STATIC_DIR = Path(os.environ.get("STATIC_DIR", ROOT / "frontend" / "out"))
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db(DB_PATH)
+    app.state.db_path = DB_PATH
     yield
 
 
 app = FastAPI(title="Prelegal", lifespan=lifespan)
+app.include_router(auth.router)
+app.include_router(history.router)
 
 
 @app.get("/api/health")
@@ -33,7 +37,7 @@ def health() -> dict[str, str]:
 
 
 @app.post("/api/chat", response_model_by_alias=True)
-def document_chat(request: chat.ChatRequest) -> chat.ChatResponse:
+def document_chat(request: chat.ChatRequest, user: CurrentUser) -> chat.ChatResponse:
     """Answer the user's message and return the chosen document and its fields."""
     return chat.chat(request)
 
