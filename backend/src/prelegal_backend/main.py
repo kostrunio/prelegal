@@ -4,12 +4,15 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from prelegal_backend import chat
 from prelegal_backend.db import init_db
 
 ROOT = Path(__file__).resolve().parents[3]
+load_dotenv(ROOT / ".env")
 DB_PATH = Path(os.environ.get("DB_PATH", ROOT / "backend" / "data" / "prelegal.db"))
 STATIC_DIR = Path(os.environ.get("STATIC_DIR", ROOT / "frontend" / "out"))
 
@@ -27,6 +30,12 @@ app = FastAPI(title="Prelegal", lifespan=lifespan)
 def health() -> dict[str, str]:
     """Report that the backend is up."""
     return {"status": "ok"}
+
+
+@app.post("/api/chat", response_model_by_alias=True)
+def nda_chat(request: chat.ChatRequest) -> chat.ChatTurn:
+    """Answer the user's message in the NDA chat and return the updated fields."""
+    return chat.chat(request)
 
 
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="frontend")

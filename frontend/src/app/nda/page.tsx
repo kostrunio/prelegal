@@ -12,11 +12,11 @@ export default async function NdaPage() {
   const template = await loadNdaTemplate();
 
   return (
-    <>
+    <div className="flex flex-1 flex-col lg:h-dvh lg:flex-none">
       <AppHeader title="Mutual NDA creator" />
-      <main className="flex flex-1 flex-col">
+      <main className="flex min-h-0 flex-1 flex-col">
         <NdaCreator template={template} />
       </main>
-    </>
+    </div>
   );
 }
