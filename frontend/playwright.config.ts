@@ -13,8 +13,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    // Test the production build, as users get it.
-    command: `npm run build && npm run start -- --port ${PORT}`,
+    // Test the static export served by the FastAPI backend, as users get it.
+    command: `npm run build && cd ../backend && uv run uvicorn prelegal_backend.main:app --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

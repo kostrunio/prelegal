@@ -9,7 +9,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:bg-stone-100 disabled:text-stone-400";
+  "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:bg-stone-100 disabled:text-stone-400";
 
 /** The key information for the Mutual NDA cover page. */
 export function NdaForm({ values, onChange }: Props) {
@@ -176,7 +176,7 @@ function TermChoice(props: TermChoiceProps) {
           <input
             type="radio"
             name={props.name}
-            className="mt-1 accent-indigo-600"
+            className="mt-1 accent-primary"
             checked={props.fixedSelected}
             onChange={() => props.onSelect(true)}
           />
@@ -199,7 +199,7 @@ function TermChoice(props: TermChoiceProps) {
           <input
             type="radio"
             name={props.name}
-            className="mt-1 accent-indigo-600"
+            className="mt-1 accent-primary"
             checked={!props.fixedSelected}
             onChange={() => props.onSelect(false)}
           />

@@ -85,7 +85,7 @@ function InlineText({ runs }: { runs: Inline[] }) {
       case "term":
         // A term defined on the Cover Page, highlighted the way Common Paper does.
         return (
-          <span key={i} className="font-semibold text-indigo-800">
+          <span key={i} className="font-semibold text-navy">
             {run.text}
           </span>
         );
