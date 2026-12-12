@@ -59,9 +59,9 @@ Backend available at http://localhost:8000
   - Backend: `backend/src/prelegal_backend/` - `main.py` (`/api/health`, `/api/chat`, mounts the static frontend at `/`), `db.py` (recreates `users` table on startup). Env vars `DB_PATH`, `STATIC_DIR`.
   - Frontend: fake sign-in at `/` (any email and password, no auth, nothing stored), NDA creator at `/nda/`.
 - **PL-5** (done): AI chat replaces the NDA form.
-  - Backend: `chat.py` (LiteLLM -> OpenRouter -> Cerebras, structured output `ChatTurn {reply, fields}`) behind `POST /api/chat`. The request carries the full chat history, current fields and today's date; the AI returns all fields every turn. Default values (purpose, Effective Date, both terms) are prefilled but the prompt makes the AI confirm them. Nothing is stored server side.
+  - Backend: `chat.py` (LiteLLM -> OpenRouter -> Cerebras, structured output `ChatTurn {reply, fields}`) behind `POST /api/chat`. The request carries the full chat history, current fields and today's date; the AI returns all fields every turn. The purpose is prefilled with Common Paper's default; the Effective Date and both term lengths start blank and the AI suggests today and 1 year when it asks. Nothing is stored server side.
   - Frontend: `components/NdaChat.tsx`, `lib/chat.ts`; the AI's fields replace the NDA values that drive the preview and PDF.
-- **PL-8** (done): AI chat reliability. `meta/muse-ember-1.1:free` has no Cerebras endpoint, so OpenRouter silently routed every call to Google or Meta. Switched to `openai/gpt-oss-120b` with Cerebras pinned (`allow_fallbacks: False`), and the prompt now says a party's `name` is the signatory, not the company.
+- **PL-8** (done): AI chat reliability. `meta/muse-ember-1.1:free` has no Cerebras endpoint, so OpenRouter silently routed every call to Google or Meta. Switched to `openai/gpt-oss-120b` with Cerebras pinned (`allow_fallbacks: False`), and the prompt now says a party's `name` is the signatory, not the company. The Effective Date and term lengths start blank, because the AI never asked about prefilled values.
 - Open tickets:
   - **PL-6**: expand to all supported document types (only the Mutual NDA so far).
   - **PL-7**: multiple users and final polish (sign up / sign in against the users table is not built yet).

@@ -58,10 +58,11 @@ class ChatRequest(CamelModel):
 
 SYSTEM_PROMPT = """You help the user draft a Common Paper Mutual Non-Disclosure Agreement (MNDA).
 Chat in a friendly, concise way. Ask about one or two fields at a time, and update the
-fields from the user's answers. The purpose, effectiveDate, MNDA term and term of
-confidentiality start with suggested defaults: ask the user to confirm or change each of
-them, as you would for an empty field. Only once the user has answered about every field,
-say the agreement is complete and tell the user they can download the PDF.
+fields from the user's answers. The purpose starts with a suggested default: ask the user
+to confirm or change it. The effectiveDate, mndaTermYears and confidentialityYears start
+empty: ask about each of them, suggesting today for the date and 1 year for each term.
+Only once the user has answered about every field, say the agreement is complete and tell
+the user they can download the PDF.
 
 Fields:
 - purpose: how Confidential Information may be used.

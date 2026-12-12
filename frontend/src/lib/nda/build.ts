@@ -7,15 +7,15 @@ export const DEFAULT_PURPOSE =
 
 const EMPTY_PARTY: PartyDetails = { name: "", title: "", company: "", noticeAddress: "" };
 
-/** Starting form values. `effectiveDate` is passed in so callers control when "today" is read. */
-export function defaultFormValues(effectiveDate = ""): NdaFormValues {
+/** Starting form values: the Effective Date and both term lengths start blank so the AI asks about them. */
+export function defaultFormValues(): NdaFormValues {
   return {
     purpose: DEFAULT_PURPOSE,
-    effectiveDate,
+    effectiveDate: "",
     mndaTermType: "fixed",
-    mndaTermYears: "1",
+    mndaTermYears: "",
     confidentialityType: "fixed",
-    confidentialityYears: "1",
+    confidentialityYears: "",
     governingLaw: "",
     jurisdiction: "",
     modifications: "",
