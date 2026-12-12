@@ -1,7 +1,7 @@
 # Prelegal frontend
 
 A Next.js app for drafting the Common Paper agreements listed in `../templates/documents.json`
-(Jira PL-6). It starts with a placeholder sign-in page (`/`) that lets anyone in (Jira PL-4).
+(Jira PL-6). Users sign up or sign in at `/` and find their saved documents at `/documents/` (Jira PL-7).
 At `/create/` the user tells an AI assistant what they need in a chat; it picks the document
 (or offers the closest one it supports), asks for the fields, and the agreement updates live
 beside the chat. The completed agreement downloads as a PDF.
