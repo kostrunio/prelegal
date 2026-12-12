@@ -70,6 +70,8 @@ test("shows the Mutual NDA with Common Paper's purpose and a blank date and term
   await expect(preview(page)).not.toContainText("Expires 1 year from Effective Date.");
   await expect(preview(page).getByRole("heading", { name: "Standard Terms" })).toBeVisible();
   await expect(preview(page)).toContainText("Equitable Relief");
+  // The signing dates show as blanks but are completed by hand, so they are not counted.
+  await expect(preview(page).getByRole("row", { name: /^Date/ }).getByText("[blank]")).toHaveCount(2);
   await expect(page.getByText("13 fields are still blank.")).toBeVisible();
 });
 

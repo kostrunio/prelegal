@@ -59,7 +59,7 @@ describe("buildNda", () => {
     expect(countBlanks(doc)).toBe(0);
   });
 
-  it("fills in both parties and leaves signature and date lines empty for signing", () => {
+  it("fills in both parties, leaves the signature empty and shows the signing date as a blank", () => {
     const rows = Object.fromEntries(
       buildNda(template, completeValues()).signatureRows.map((r) => [r.label, r.values]),
     );
@@ -69,7 +69,7 @@ describe("buildNda", () => {
       Title: ["CEO", "CTO"],
       Company: ["Acme Inc.", "Globex"],
       "Notice Address": ["ada@acme.test", "alan@globex.test"],
-      Date: ["", ""],
+      Date: [null, null],
     });
   });
 

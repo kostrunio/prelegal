@@ -63,8 +63,11 @@ export interface NdaDocument {
   intro: Inline[];
   coverSections: CoverSection[];
   signingStatement: string;
-  /** Rows of the signature table; each row has one value per party. */
-  signatureRows: { label: string; values: [FieldValue, FieldValue] }[];
+  /**
+   * Rows of the signature table; each row has one value per party. `signing` rows are
+   * completed by hand when the parties sign, so their blanks are not counted.
+   */
+  signatureRows: { label: string; values: [FieldValue, FieldValue]; signing?: boolean }[];
   coverFooter: Inline[];
   termsTitle: string;
   clauses: Clause[];
