@@ -6,8 +6,8 @@ from litellm import completion
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
-MODEL = "openrouter/meta/muse-ember-1.1:free"
-EXTRA_BODY = {"provider": {"order": ["cerebras"]}}
+MODEL = "openrouter/openai/gpt-oss-120b"
+EXTRA_BODY = {"provider": {"order": ["cerebras"], "allow_fallbacks": False}}
 
 
 class CamelModel(BaseModel):
@@ -73,8 +73,9 @@ Fields:
 - governingLaw: the governing law, e.g. "Delaware".
 - jurisdiction: courts with jurisdiction, e.g. "courts located in New Castle, DE".
 - modifications: changes to the standard terms; empty string if none.
-- parties: exactly two parties, each with name, title, company and noticeAddress
-  (an email or postal address). Use an empty string for anything not known yet.
+- parties: exactly two parties, each with name (the signatory's full name, not the
+  company), title (the signatory's job title), company and noticeAddress (an email or
+  postal address). Use an empty string for anything not known yet.
 
 Current fields (JSON):
 {fields}

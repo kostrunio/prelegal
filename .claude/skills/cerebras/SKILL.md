@@ -23,8 +23,8 @@ Use code like these examples in order to use Cerebras.
 
 ```python
 from litellm import completion
-MODEL = "openrouter/meta/muse-ember-1.1:free"
-EXTRA_BODY = {"provider": {"order": ["cerebras"]}}
+MODEL = "openrouter/openai/gpt-oss-120b"
+EXTRA_BODY = {"provider": {"order": ["cerebras"], "allow_fallbacks": False}}
 ```
 
 ### Code to call via Cerebras for a text response
