@@ -7,15 +7,15 @@ export const DEFAULT_PURPOSE =
 
 const EMPTY_PARTY: PartyDetails = { name: "", title: "", company: "", noticeAddress: "" };
 
-/** Starting form values. `effectiveDate` is passed in so callers control when "today" is read. */
-export function defaultFormValues(effectiveDate = ""): NdaFormValues {
+/** Starting form values: the Effective Date and both term lengths start blank so the AI asks about them. */
+export function defaultFormValues(): NdaFormValues {
   return {
     purpose: DEFAULT_PURPOSE,
-    effectiveDate,
+    effectiveDate: "",
     mndaTermType: "fixed",
-    mndaTermYears: "1",
+    mndaTermYears: "",
     confidentialityType: "fixed",
-    confidentialityYears: "1",
+    confidentialityYears: "",
     governingLaw: "",
     jurisdiction: "",
     modifications: "",
@@ -72,14 +72,14 @@ export function buildNda(template: NdaTemplate, values: NdaFormValues): NdaDocum
       },
     ],
     signingStatement: template.signingStatement,
-    // Signature and Date stay empty: the parties complete them when they sign.
+    // The parties complete Signature and Date when they sign; Date is shown as a blank.
     signatureRows: [
       { label: "Signature", values: ["", ""] },
       { label: "Print Name", values: pair((p) => p.name) },
       { label: "Title", values: pair((p) => p.title) },
       { label: "Company", values: pair((p) => p.company) },
       { label: "Notice Address", values: pair((p) => p.noticeAddress) },
-      { label: "Date", values: ["", ""] },
+      { label: "Date", values: [null, null], signing: true },
     ],
     coverFooter: template.coverFooter,
     termsTitle: template.termsTitle,
@@ -88,12 +88,13 @@ export function buildNda(template: NdaTemplate, values: NdaFormValues): NdaDocum
   };
 }
 
-/** Number of values the user still has to fill in. Signing lines (empty strings) don't count. */
+/** Number of values the user still has to fill in. Signing rows are completed by hand, so they don't count. */
 export function countBlanks(doc: NdaDocument): number {
   const coverBlanks = doc.coverSections
     .flatMap((section) => section.lines)
     .filter((line) => line.value === null).length;
   const partyBlanks = doc.signatureRows
+    .filter((row) => !row.signing)
     .flatMap((row) => row.values)
     .filter((value) => value === null).length;
   return coverBlanks + partyBlanks;

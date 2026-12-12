@@ -20,19 +20,11 @@ function useToday(): string {
 export function NdaCreator({ template }: { template: NdaTemplate }) {
   const today = useToday();
   const [values, setValues] = useState<NdaFormValues>(() => defaultFormValues());
-  // Until the AI first updates the fields, the Effective Date follows today's date.
-  const [edited, setEdited] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const current = edited ? values : { ...values, effectiveDate: today };
-  const doc = buildNda(template, current);
+  const doc = buildNda(template, values);
   const blanks = countBlanks(doc);
-
-  function handleChange(next: NdaFormValues) {
-    setValues(next);
-    setEdited(true);
-  }
 
   async function handleDownload() {
     setDownloading(true);
@@ -47,7 +39,7 @@ export function NdaCreator({ template }: { template: NdaTemplate }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = pdfFileName(current);
+      link.download = pdfFileName(values);
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) {
@@ -65,7 +57,7 @@ export function NdaCreator({ template }: { template: NdaTemplate }) {
         <p className="mt-1 mb-4 text-sm text-stone-600">
           Answer the questions in your own words. The agreement on the right fills in as you go.
         </p>
-        <NdaChat values={current} today={today} onFieldsChange={handleChange} />
+        <NdaChat values={values} today={today} onFieldsChange={setValues} />
       </aside>
 
       <section className="bg-stone-100 px-4 py-8 sm:px-8 lg:overflow-y-auto">

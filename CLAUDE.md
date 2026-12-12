@@ -16,7 +16,7 @@ When instructed to build a feature:
 5. When start working on Jira ticket move it In Progress, when create PR - to Review and if merge PR - to Done
 
 ## AI design
-When writing code to make calls to LLMs, use your Cerebras skill to use LiteLLM via OpenRouter to the `openrouter/meta/muse-ember-1.1:free` model with Cerebras as the inference provider. You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
+When writing code to make calls to LLMs, use your Cerebras skill to use LiteLLM via OpenRouter to the `openrouter/openai/gpt-oss-120b` model with Cerebras as the only inference provider (fallbacks off, so requests never silently go to another provider). You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
 
 There is an OPENROUTER_API_KEY in the .env file in the project root.
 
@@ -53,14 +53,18 @@ Backend available at http://localhost:8000
 
 ## Implementation status
 
+- **PL-2** (done): Common Paper templates in `templates/`, listed in `catalog.json`.
 - **PL-3** (done): Mutual NDA creator - live preview and PDF download, built from `templates/Mutual-NDA*.md` (its form was replaced by the chat in PL-5).
 - **PL-4** (done): V1 foundation.
   - Backend: `backend/src/prelegal_backend/` - `main.py` (`/api/health`, `/api/chat`, mounts the static frontend at `/`), `db.py` (recreates `users` table on startup). Env vars `DB_PATH`, `STATIC_DIR`.
   - Frontend: fake sign-in at `/` (any email and password, no auth, nothing stored), NDA creator at `/nda/`.
 - **PL-5** (done): AI chat replaces the NDA form.
-  - Backend: `chat.py` (LiteLLM -> OpenRouter -> Cerebras, structured output `ChatTurn {reply, fields}`) behind `POST /api/chat`. The request carries the full chat history, current fields and today's date; the AI returns all fields every turn. Nothing is stored server side.
+  - Backend: `chat.py` (LiteLLM -> OpenRouter -> Cerebras, structured output `ChatTurn {reply, fields}`) behind `POST /api/chat`. The request carries the full chat history, current fields and today's date; the AI returns all fields every turn. The purpose is prefilled with Common Paper's default; the Effective Date and both term lengths start blank and the AI suggests today and 1 year when it asks. Nothing is stored server side.
   - Frontend: `components/NdaChat.tsx`, `lib/chat.ts`; the AI's fields replace the NDA values that drive the preview and PDF.
-- Not yet: real sign up / sign in against the users table, documents other than the Mutual NDA.
+- **PL-8** (done): AI chat reliability. `meta/muse-ember-1.1:free` has no Cerebras endpoint, so OpenRouter silently routed every call to Google or Meta. Switched to `openai/gpt-oss-120b` with Cerebras pinned (`allow_fallbacks: False`), and the prompt now says a party's `name` is the signatory, not the company. The Effective Date and term lengths start blank, because the AI never asked about prefilled values.
+- Open tickets:
+  - **PL-6**: expand to all supported document types (only the Mutual NDA so far).
+  - **PL-7**: multiple users and final polish (sign up / sign in against the users table is not built yet).
 
 Testing:
 ```bash

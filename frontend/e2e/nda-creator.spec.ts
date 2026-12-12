@@ -59,18 +59,20 @@ function parties(first: Partial<Party>, second: Partial<Party> = {}): NdaFormVal
   ];
 }
 
-test("shows the Mutual NDA with Common Paper's defaults and today's date", async ({ page }) => {
+test("shows the Mutual NDA with Common Paper's purpose and a blank date and terms", async ({ page }) => {
   await page.goto("/nda/");
 
   await expect(preview(page).getByRole("heading", { name: "Mutual Non-Disclosure Agreement" })).toBeVisible();
   await expect(preview(page)).toContainText(
     "Evaluating whether to enter into a business relationship with the other party.",
   );
-  await expect(preview(page)).toContainText(formatDate(todayIso())!);
-  await expect(preview(page)).toContainText("Expires 1 year from Effective Date.");
+  await expect(preview(page)).not.toContainText(formatDate(todayIso())!);
+  await expect(preview(page)).not.toContainText("Expires 1 year from Effective Date.");
   await expect(preview(page).getByRole("heading", { name: "Standard Terms" })).toBeVisible();
   await expect(preview(page)).toContainText("Equitable Relief");
-  await expect(page.getByText("10 fields are still blank.")).toBeVisible();
+  // The signing dates show as blanks but are completed by hand, so they are not counted.
+  await expect(preview(page).getByRole("row", { name: /^Date/ }).getByText("[blank]")).toHaveCount(2);
+  await expect(page.getByText("13 fields are still blank.")).toBeVisible();
 });
 
 test("greets the user and shows the reply from the chat", async ({ page }) => {

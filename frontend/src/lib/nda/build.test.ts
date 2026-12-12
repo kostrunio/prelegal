@@ -21,7 +21,10 @@ const template = parseNdaTemplate(
 
 function completeValues(overrides: Partial<NdaFormValues> = {}): NdaFormValues {
   return {
-    ...defaultFormValues("2026-12-11"),
+    ...defaultFormValues(),
+    effectiveDate: "2026-12-11",
+    mndaTermYears: "1",
+    confidentialityYears: "1",
     governingLaw: "Delaware",
     jurisdiction: "courts located in New Castle, DE",
     parties: [
@@ -56,7 +59,7 @@ describe("buildNda", () => {
     expect(countBlanks(doc)).toBe(0);
   });
 
-  it("fills in both parties and leaves signature and date lines empty for signing", () => {
+  it("fills in both parties, leaves the signature empty and shows the signing date as a blank", () => {
     const rows = Object.fromEntries(
       buildNda(template, completeValues()).signatureRows.map((r) => [r.label, r.values]),
     );
@@ -66,7 +69,7 @@ describe("buildNda", () => {
       Title: ["CEO", "CTO"],
       Company: ["Acme Inc.", "Globex"],
       "Notice Address": ["ada@acme.test", "alan@globex.test"],
-      Date: ["", ""],
+      Date: [null, null],
     });
   });
 
@@ -111,10 +114,12 @@ describe("buildNda", () => {
     expect(countBlanks(doc)).toBe(8);
   });
 
-  it("starts with Common Paper's defaults and today's date left to the caller", () => {
+  it("starts with Common Paper's purpose and a blank date and term lengths", () => {
     const values = defaultFormValues();
     expect(values.purpose).toBe(DEFAULT_PURPOSE);
     expect(values.effectiveDate).toBe("");
+    expect(values.mndaTermYears).toBe("");
+    expect(values.confidentialityYears).toBe("");
     expect(values.parties[0]).not.toBe(values.parties[1]);
   });
 });
