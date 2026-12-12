@@ -1,18 +1,14 @@
-import { NdaCreator } from "@/components/NdaCreator";
-import { loadNdaTemplate } from "@/lib/nda/template";
+import { LoginForm } from "@/components/LoginForm";
 
-export default async function Home() {
-  const template = await loadNdaTemplate();
-
+export default function LoginPage() {
   return (
-    <>
-      <header className="border-b border-stone-200 bg-white px-6 py-4">
-        <p className="text-sm font-semibold tracking-wide text-indigo-700">Prelegal</p>
-        <h1 className="text-xl font-semibold">Mutual NDA creator</h1>
-      </header>
-      <main className="flex flex-1 flex-col">
-        <NdaCreator template={template} />
-      </main>
-    </>
+    <main className="flex flex-1 items-center justify-center px-4 py-16">
+      <div className="w-full max-w-sm rounded-xl border-t-4 border-accent bg-white p-8 shadow-sm">
+        <p className="text-sm font-semibold tracking-wide text-primary">Prelegal</p>
+        <h1 className="mt-1 text-2xl font-semibold text-navy">Sign in</h1>
+        <p className="mt-2 mb-6 text-sm text-muted">Draft common legal agreements in minutes.</p>
+        <LoginForm />
+      </div>
+    </main>
   );
 }

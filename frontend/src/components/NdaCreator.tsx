@@ -61,7 +61,7 @@ export function NdaCreator({ template }: { template: NdaTemplate }) {
   return (
     <div className="grid flex-1 lg:grid-cols-[minmax(22rem,28rem)_1fr]">
       <aside className="border-stone-200 bg-white px-6 py-8 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r">
-        <h2 className="text-lg font-semibold">Key information</h2>
+        <h2 className="text-lg font-semibold text-navy">Key information</h2>
         <p className="mt-1 mb-6 text-sm text-stone-600">
           Fill in the details below. The agreement on the right updates as you type.
         </p>
@@ -79,7 +79,7 @@ export function NdaCreator({ template }: { template: NdaTemplate }) {
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 disabled:cursor-wait disabled:opacity-60"
+            className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40 disabled:cursor-wait disabled:opacity-60"
           >
             {downloading ? "Preparing PDF…" : "Download PDF"}
           </button>

@@ -41,7 +41,7 @@ async function fillParty(page: Page, party: 1 | 2, details: Record<string, strin
 }
 
 test("shows the Mutual NDA with Common Paper's defaults and today's date", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/nda/");
 
   await expect(preview(page).getByRole("heading", { name: "Mutual Non-Disclosure Agreement" })).toBeVisible();
   await expect(preview(page)).toContainText(
@@ -55,7 +55,7 @@ test("shows the Mutual NDA with Common Paper's defaults and today's date", async
 });
 
 test("updates the preview live as the form is filled in", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/nda/");
 
   await page.getByLabel("Governing Law").fill("Delaware");
   await page.getByLabel("Jurisdiction").fill("courts located in New Castle, DE");
@@ -93,7 +93,7 @@ test("updates the preview live as the form is filled in", async ({ page }) => {
 });
 
 test("downloads the completed NDA as a PDF", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/nda/");
   await fillParty(page, 1, { Company: "Acme Inc." });
   await fillParty(page, 2, { Company: "Globex" });
 
@@ -109,7 +109,7 @@ test("downloads the completed NDA as a PDF", async ({ page }) => {
 });
 
 test("prints Polish and other non-English letters correctly in the PDF", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/nda/");
   await fillParty(page, 1, {
     "Print Name": "Michał Żółkiewski",
     Company: "Łódź Śródmieście Sp. z o.o.",
@@ -131,7 +131,7 @@ test("prints Polish and other non-English letters correctly in the PDF", async (
 });
 
 test("keeps long text on the PDF pages instead of cutting it off", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/nda/");
   const modifications = Array.from({ length: 70 }, (_, i) => `Modification ${i + 1}.`).join("\n");
   await page.getByLabel("MNDA Modifications").fill(modifications);
   const address = Array.from({ length: 30 }, (_, i) => `Address line ${i + 1}`).join("\n");

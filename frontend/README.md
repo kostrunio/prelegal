@@ -1,12 +1,12 @@
 # Prelegal frontend
 
-A Next.js app for drafting the Common Paper **Mutual Non-Disclosure Agreement** (Jira PL-3).
+A Next.js app for drafting the Common Paper **Mutual Non-Disclosure Agreement** (Jira PL-3). It starts with a placeholder sign-in page (`/`) that lets anyone in (Jira PL-4).
 The user fills in the key terms in a form, sees the agreement update live beside it, and
 downloads the completed agreement as a PDF.
 
 ## How it works
 
-- `src/lib/nda/template.ts` reads `../templates/Mutual-NDA-coverpage.md` and
+- `src/app/nda/page.tsx` is the NDA creator. `src/lib/nda/template.ts` reads `../templates/Mutual-NDA-coverpage.md` and
   `../templates/Mutual-NDA.md` (the repository's shared templates) at build time.
 - `src/lib/nda/parse.ts` parses them into a template model. It throws if the markdown
   structure changes, so a changed template fails the build instead of producing a wrong agreement.
@@ -23,8 +23,8 @@ npm install
 npm run dev        # http://localhost:3000
 npm run lint
 npm test           # unit tests (Vitest)
-npm run test:e2e   # end-to-end tests (Playwright), against a production build on port 3100
-npm run build
+npm run test:e2e   # end-to-end tests (Playwright), against the FastAPI backend on port 3100
+npm run build      # static export to out/
 ```
 
 Before the first end-to-end run, install the browser with `npx playwright install chromium`.
