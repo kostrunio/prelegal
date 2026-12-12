@@ -18,4 +18,4 @@ scripts/stop-mac.sh         # or stop-linux.sh, stop-windows.ps1
 
 - `frontend/` - Next.js app, built as a static export (`frontend/out`)
 - `backend/` - FastAPI app (uv project): `/api/*` routes, SQLite database, serves the frontend
-- `templates/` - Common Paper agreement templates
+- `templates/` - Common Paper agreement templates; `documents.json` lists the supported documents, their parties and the fields to fill in

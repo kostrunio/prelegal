@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("signs in with any email and password and opens the NDA creator", async ({ page }) => {
+test("signs in with any email and password and opens the document creator", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 
@@ -8,8 +8,8 @@ test("signs in with any email and password and opens the NDA creator", async ({ 
   await page.getByLabel("Password").fill("anything");
   await page.getByRole("button", { name: "Sign in" }).click();
 
-  await expect(page).toHaveURL("/nda/");
-  await expect(page.getByRole("heading", { name: "Mutual NDA creator" })).toBeVisible();
+  await expect(page).toHaveURL("/create/");
+  await expect(page.getByRole("heading", { name: "Document creator" })).toBeVisible();
 });
 
 test("requires an email and password before signing in", async ({ page }) => {
@@ -19,7 +19,7 @@ test("requires an email and password before signing in", async ({ page }) => {
 });
 
 test("signs out back to the login page", async ({ page }) => {
-  await page.goto("/nda/");
+  await page.goto("/create/");
   await page.getByRole("link", { name: "Sign out" }).click();
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });

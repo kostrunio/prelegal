@@ -1,36 +1,38 @@
-import type { FieldValue, Inline, NdaDocument } from "@/lib/nda/types";
+import type { Clause, FieldValue, FilledDocument, Inline } from "@/lib/documents/types";
 
-/** The filled-in Mutual NDA as HTML, styled like a printed agreement. */
-export function NdaPreview({ doc }: { doc: NdaDocument }) {
+/** The filled-in agreement as HTML, styled like a printed agreement. */
+export function DocumentPreview({ doc }: { doc: FilledDocument }) {
   return (
     <article
-      aria-label="NDA preview"
+      aria-label="Document preview"
       className="mx-auto max-w-[8.5in] bg-white px-10 py-12 font-serif text-[15px] leading-relaxed text-stone-900 shadow-sm ring-1 ring-stone-200 sm:px-16"
     >
       <h1 className="text-center text-2xl font-bold">{doc.title}</h1>
-      <p className="mt-6">
-        <InlineText runs={doc.intro} />
-      </p>
+      <p className="mt-2 text-center text-sm font-semibold tracking-wide text-stone-500">COVER PAGE</p>
+      <p className="mt-6">{doc.intro}</p>
 
-      {doc.coverSections.map((section) => (
-        <section key={section.heading} className="mt-5">
-          <h2 className="text-base font-bold">{section.heading}</h2>
-          {section.lines.map((line, i) => (
-            <p key={i} className="mt-1 whitespace-pre-line">
-              {line.label && <span className="font-semibold">{line.label}: </span>}
-              <Value value={line.value} />
-            </p>
-          ))}
-        </section>
-      ))}
+      <h2 className="mt-6 text-base font-bold">Key Terms</h2>
+      <dl aria-label="Key terms" className="mt-2 space-y-2">
+        {doc.keyTerms.map((term) => (
+          <div key={term.name}>
+            <dt className="inline font-semibold text-navy">{term.name}: </dt>
+            <dd className="inline whitespace-pre-line">
+              <Value value={term.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <p className="mt-6">{doc.signingStatement}</p>
+      <p className="mt-6">By signing this Cover Page, each party agrees to enter into this {doc.title}.</p>
       <table className="mt-4 w-full border-collapse text-sm">
         <thead>
           <tr>
             <th className="w-1/4 border border-stone-300 p-2" />
-            <th className="border border-stone-300 p-2">PARTY 1</th>
-            <th className="border border-stone-300 p-2">PARTY 2</th>
+            {doc.parties.map((party) => (
+              <th key={party} className="border border-stone-300 p-2 uppercase">
+                {party}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -48,24 +50,35 @@ export function NdaPreview({ doc }: { doc: NdaDocument }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-4 text-xs text-stone-600">
-        <InlineText runs={doc.coverFooter} />
-      </p>
+      <p className="mt-4 text-xs text-stone-600">{doc.coverFooter}</p>
 
       <h2 className="mt-12 border-t border-stone-300 pt-10 text-center text-xl font-bold">
         {doc.termsTitle}
       </h2>
-      <ol className="mt-6 space-y-4">
-        {doc.clauses.map((clause) => (
-          <li key={clause.number} className="text-justify">
-            {clause.number}. <strong>{clause.title}</strong>. <InlineText runs={clause.body} />
-          </li>
-        ))}
-      </ol>
-      <p className="mt-6 text-xs text-stone-600">
-        <InlineText runs={doc.termsFooter} />
-      </p>
+      <Clauses clauses={doc.clauses} />
+      {doc.termsFooter && (
+        <p className="mt-6 text-xs text-stone-600">
+          <InlineText runs={doc.termsFooter} />
+        </p>
+      )}
     </article>
+  );
+}
+
+function Clauses({ clauses }: { clauses: Clause[] }) {
+  return (
+    <ol className="mt-3 space-y-3">
+      {clauses.map((clause) => (
+        <li key={clause.label} className="text-justify">
+          <span className="font-semibold">{clause.label}</span> <InlineText runs={clause.body} />
+          {clause.children.length > 0 && (
+            <div className="pl-6">
+              <Clauses clauses={clause.children} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
 

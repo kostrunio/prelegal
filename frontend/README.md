@@ -1,22 +1,24 @@
 # Prelegal frontend
 
-A Next.js app for drafting the Common Paper **Mutual Non-Disclosure Agreement** (Jira PL-3). It starts with a placeholder sign-in page (`/`) that lets anyone in (Jira PL-4).
-The user answers an AI assistant's questions in a chat (Jira PL-5), sees the agreement update
-live beside it, and downloads the completed agreement as a PDF.
+A Next.js app for drafting the Common Paper agreements listed in `../templates/documents.json`
+(Jira PL-6). It starts with a placeholder sign-in page (`/`) that lets anyone in (Jira PL-4).
+At `/create/` the user tells an AI assistant what they need in a chat; it picks the document
+(or offers the closest one it supports), asks for the fields, and the agreement updates live
+beside the chat. The completed agreement downloads as a PDF.
 
 ## How it works
 
-- `src/app/nda/page.tsx` is the NDA creator. `src/lib/nda/template.ts` reads `../templates/Mutual-NDA-coverpage.md` and
-  `../templates/Mutual-NDA.md` (the repository's shared templates) at build time.
-- `src/lib/nda/parse.ts` parses them into a template model. It throws if the markdown
-  structure changes, so a changed template fails the build instead of producing a wrong agreement.
-- `src/components/NdaChat.tsx` sends the conversation and current field values to
-  `POST /api/chat` (`src/lib/chat.ts`); the AI's reply comes back with all fields updated.
-- `src/lib/nda/build.ts` fills the template in with the field values (`buildNda`). The live
-  HTML preview (`NdaPreview`) and the PDF (`NdaPdf`, using `@react-pdf/renderer`) both
-  render the same document, so the download matches what is on screen.
-- The legal text is used word for word. Blank fields show as `[blank]` in the preview and as
-  lines to fill in by hand in the PDF. Signature and date lines are always left for signing.
+- `src/lib/documents/template.ts` reads `documents.json` and each document's standard terms at
+  build time. `parse.ts` parses the terms into nested clauses; it throws if the markdown has
+  another shape, so a changed template fails the build instead of producing a wrong agreement.
+- `src/components/DocumentChat.tsx` sends the conversation, the chosen document and its field
+  values to `POST /api/chat` (`src/lib/chat.ts`), which returns the document and updated fields.
+- `src/lib/documents/build.ts` generates the cover page (key terms and the signature table for
+  the document's two parties) and adds the standard terms. The live HTML preview
+  (`DocumentPreview`) and the PDF (`DocumentPdf`, using `@react-pdf/renderer`) render the same
+  document, so the download matches what is on screen.
+- The standard terms are used word for word. Blank fields show as `[blank]` in the preview and
+  as lines to fill in by hand in the PDF. Signature and date lines are left for signing.
 
 ## Commands
 

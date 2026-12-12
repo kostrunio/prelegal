@@ -33,8 +33,8 @@ def health() -> dict[str, str]:
 
 
 @app.post("/api/chat", response_model_by_alias=True)
-def nda_chat(request: chat.ChatRequest) -> chat.ChatTurn:
-    """Answer the user's message in the NDA chat and return the updated fields."""
+def document_chat(request: chat.ChatRequest) -> chat.ChatResponse:
+    """Answer the user's message and return the chosen document and its fields."""
     return chat.chat(request)
 
 
