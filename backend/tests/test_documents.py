@@ -1,10 +1,17 @@
 import json
+import re
 
 import pytest
 
 from prelegal_backend.documents import DOCUMENTS, TEMPLATES_DIR
 
 CATALOG = json.loads((TEMPLATES_DIR.parent / "catalog.json").read_text())
+TERM_TAG = re.compile(r'<span class="[a-z]+_link"[^>]*>(.+?)</span>')
+
+
+def referenced_terms(document) -> set[str]:
+    """The cover page terms the standard terms refer to, e.g. "Customer" or "Governing Law"."""
+    return set(TERM_TAG.findall((TEMPLATES_DIR / document.terms).read_text()))
 
 
 def test_every_catalog_template_is_a_document():
@@ -24,7 +31,7 @@ def covers(term: str, names: set[str]) -> bool:
 @pytest.mark.parametrize("document", DOCUMENTS.values(), ids=DOCUMENTS.keys())
 def test_every_referenced_term_has_a_field(document):
     names = {field.name for field in document.all_fields()}
-    missing = {term for term in document.referenced_terms() if not covers(term, names)}
+    missing = {term for term in referenced_terms(document) if not covers(term, names)}
     assert missing == set()
 
 

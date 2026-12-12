@@ -4,7 +4,7 @@ import type { DocumentTemplate, FieldValue, FieldValues, FilledDocument } from "
  * The field names for one party, matching the backend's `party_fields`:
  * e.g. "Customer" (its company name) and "Customer Signatory Name".
  */
-export function partyFieldNames(role: string) {
+function partyFieldNames(role: string) {
   return {
     company: role,
     name: `${role} Signatory Name`,

@@ -13,6 +13,7 @@ MODEL = "openrouter/openai/gpt-oss-120b"
 EXTRA_BODY = {"provider": {"order": ["cerebras"], "allow_fallbacks": False}}
 
 NO_DOCUMENT = "none"
+DocumentId = Literal[*DOCUMENTS]
 DocumentChoice = Literal[NO_DOCUMENT, *DOCUMENTS]
 
 
@@ -42,14 +43,14 @@ class Message(BaseModel):
 
 class ChatRequest(CamelModel):
     messages: list[Message]
-    document_id: Literal[*DOCUMENTS] | None
+    document_id: DocumentId | None
     fields: dict[str, str]
     today: str
 
 
 class ChatResponse(CamelModel):
     reply: str
-    document_id: Literal[*DOCUMENTS] | None
+    document_id: DocumentId | None
     fields: dict[str, str]
 
 
@@ -80,6 +81,10 @@ In updates, return every field whose value the user has given anywhere in the co
 (including the message where they chose the document) that is missing from or different in
 the current values, using the exact field names above. Never invent values the user has not
 given or agreed to; you may suggest values and use them once the user accepts."""
+
+
+CHOSEN = """The user has just chosen the {name}. Put every field value they have given so far
+in updates, then ask about the next fields."""
 
 
 def describe(document: Document, today: str) -> str:
@@ -125,10 +130,6 @@ def ask_llm(messages: list[dict]) -> ModelTurn:
     return ModelTurn.model_validate_json(response.choices[0].message.content)
 
 
-CHOSEN = """The user has just chosen the {name}. Put every field value they have given so far
-in updates, then ask about the next fields."""
-
-
 def ask(request: ChatRequest, note: str | None = None) -> ModelTurn:
     """Asks the model for its next turn; `note` is an extra instruction after the conversation."""
     messages = [{"role": "system", "content": system_prompt(request)}]
@@ -155,8 +156,10 @@ def chat(request: ChatRequest) -> ChatResponse:
     response = apply(request, turn)
     if response.document_id != request.document_id:
         # The model only sees a document's fields once it is chosen: ask again with them,
-        # so details the user already gave are filled in.
-        request = request.model_copy(update={"document_id": response.document_id, "fields": {}})
+        # so details the user already gave are filled in. Updates from both asks are kept.
+        request = request.model_copy(
+            update={"document_id": response.document_id, "fields": response.fields}
+        )
         note = CHOSEN.format(name=DOCUMENTS[response.document_id].name)
         response = apply(request, ask(request, note))
     return response

@@ -146,7 +146,11 @@ export function DocumentPdf({ doc }: { doc: FilledDocument }) {
       <Page size="LETTER" style={styles.page}>
         <Text style={styles.title}>{doc.termsTitle}</Text>
         <Clauses clauses={doc.clauses} />
-        {doc.termsFooter && <InlineText runs={doc.termsFooter} style={styles.footer} />}
+        {doc.termsFooter && (
+          <Text style={styles.footer}>
+            <InlineRuns runs={doc.termsFooter} />
+          </Text>
+        )}
         <PageNumber />
       </Page>
     </Document>
@@ -181,20 +185,6 @@ function PageNumber() {
         `Page ${pageNumber} of ${totalPages}`
       }
     />
-  );
-}
-
-function InlineText({
-  runs,
-  style,
-}: {
-  runs: Inline[];
-  style?: (typeof styles)[keyof typeof styles];
-}) {
-  return (
-    <Text style={style}>
-      <InlineRuns runs={runs} />
-    </Text>
   );
 }
 

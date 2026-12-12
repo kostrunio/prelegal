@@ -86,6 +86,15 @@ def test_choosing_a_document_asks_again_with_its_fields(client, monkeypatch):
     assert "just chosen the Cloud Service Agreement" in sent[1][-1]["content"]
 
 
+def test_choosing_a_document_keeps_updates_from_both_asks(client, monkeypatch):
+    sent = fake_llm(monkeypatch, turn("csa", Customer="Acme Inc"), turn("csa", Provider="Globex"))
+
+    response = client.post("/api/chat", json=request_body("A SaaS contract, Acme buys from Globex.")).json()
+
+    assert response["fields"] == {"Customer": "Acme Inc", "Provider": "Globex"}
+    assert '"Customer": "Acme Inc"' in sent[1][0]["content"]
+
+
 def test_switching_documents_starts_empty(client, monkeypatch):
     fake_llm(monkeypatch, turn("pilot"), turn("pilot", Customer="Acme Inc"))
     body = request_body("Make it a pilot instead.", "csa", {"Subscription Period": "12 months"})

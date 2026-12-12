@@ -56,13 +56,13 @@ Backend available at http://localhost:8000
 - **PL-2** (done): Common Paper templates in `templates/`, listed in `catalog.json`.
 - **PL-3** (done): Mutual NDA creator with live preview and PDF download (generalised to every document in PL-6).
 - **PL-4** (done): V1 foundation.
-  - Backend: `backend/src/prelegal_backend/` - `main.py` (`/api/health`, `/api/chat`, mounts the static frontend at `/`), `db.py` (recreates `users` table on startup). Env vars `DB_PATH`, `STATIC_DIR`, `TEMPLATES_DIR`.
+  - Backend: `backend/src/prelegal_backend/` - `main.py` (`/api/health`, `/api/chat`, mounts the static frontend at `/`), `db.py` (recreates `users` table on startup). Env vars `DB_PATH`, `STATIC_DIR`.
   - Frontend: fake sign-in at `/` (any email and password, no auth, nothing stored), document creator at `/create/`.
 - **PL-5** (done): AI chat drafts the agreement; nothing is stored server side.
 - **PL-8** (done): AI chat reliability. Model `openai/gpt-oss-120b` with Cerebras pinned (`allow_fallbacks: False`): `meta/muse-ember-1.1:free` had no Cerebras endpoint, so OpenRouter silently used Google or Meta. Dates and terms start blank, because the AI never asked about prefilled values. Signing dates show as `[blank]` but are a `signing` row that `countBlanks` skips.
 - **PL-6** (done): all 11 document types (the NDA cover page and standard terms count as one).
   - `templates/documents.json`: per document its id, name, description, standard terms file, two parties (`role` and who they are) and key-term fields with descriptions. Each party also gets 4 generated fields: `<Role>` (company name), `<Role> Signatory Name`, `<Role> Signatory Title`, `<Role> Notice Address`. A backend test checks every term a template references has a field.
-  - Backend: `documents.py` loads the spec; `chat.py` has the model return `{reply, documentId, updates: [{name, value}]}` and merges only known updates server side (a `"none"` never drops the chosen document; switching documents starts empty). When a document is first chosen the model is asked again with its fields so details from the same message are kept. The prompt lists the fields still blank, which the model needs to track what is missing.
+  - Backend: `documents.py` loads the spec (env var `TEMPLATES_DIR`, default `templates/`); `chat.py` has the model return `{reply, documentId, updates: [{name, value}]}` and merges only known updates server side (a `"none"` never drops the chosen document; switching documents starts empty). When a document is first chosen the model is asked again with its fields so details from the same message are kept; updates from both asks are merged. The prompt lists the fields still blank, which the model needs to track what is missing.
   - Frontend: `lib/documents/` (`parse.ts` nested clauses for all templates, `build.ts` generated cover page), `components/Document{Creator,Chat,Preview,Pdf}.tsx`. The NDA uses the same generated cover page as the others.
 - Open tickets:
   - **PL-7**: multiple users and final polish (sign up / sign in against the users table is not built yet).

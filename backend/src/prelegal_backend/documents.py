@@ -1,15 +1,12 @@
 """The supported legal documents, loaded from templates/documents.json."""
 
 import os
-import re
 from pathlib import Path
 
 from pydantic import BaseModel, TypeAdapter
 
 ROOT = Path(__file__).resolve().parents[3]
 TEMPLATES_DIR = Path(os.environ.get("TEMPLATES_DIR", ROOT / "templates"))
-
-TERM_TAG = re.compile(r'<span class="[a-z]+_link"[^>]*>(.+?)</span>')
 
 
 class Field(BaseModel):
@@ -36,11 +33,6 @@ class Document(BaseModel):
     def all_fields(self) -> list[Field]:
         """The party fields (company, signatory and notice address per role), then the key terms."""
         return [field for party in self.parties for field in party_fields(party)] + self.fields
-
-    def referenced_terms(self) -> set[str]:
-        """The cover page terms the standard terms refer to, e.g. "Customer" or "Governing Law"."""
-        text = (TEMPLATES_DIR / self.terms).read_text()
-        return set(TERM_TAG.findall(text))
 
 
 def party_fields(party: Party) -> list[Field]:
